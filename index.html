@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who is this? 🧐</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="login-body">
+
+    <div class="login-container">
+        <div class="login-card">
+            <h1 class="login-title">Hey there! 👋</h1>
+            <p class="login-text">To enter, please tell me your name & birthday:</p>
+
+            <input type="text" id="nameEntry" class="date-input" placeholder="Your Name" style="margin-bottom: 10px;">
+            <input type="date" id="birthdateEntry" class="date-input">
+            <button id="loginBtn" class="btn-primary">Enter ❤️</button>
+            <p id="errorMsg" class="error-message hidden">Hmm, that doesn't look right... try again!</p>
+        </div>
+    </div>
+
+    <script>
+        const loginBtn = document.getElementById('loginBtn');
+        const dateInput = document.getElementById('birthdateEntry');
+        const errorMsg = document.getElementById('errorMsg');
+
+        loginBtn.addEventListener('click', () => {
+            const enteredName = document.getElementById('nameEntry').value.trim();
+            const enteredDate = dateInput.value;
+
+            // Target date: 2006-02-13
+            if (enteredName && enteredDate === '2006-02-13') {
+                localStorage.setItem('birthdayName', enteredName);
+                window.location.href = 'celebration.html';
+            } else {
+                errorMsg.classList.remove('hidden');
+                if (!enteredName) {
+                    errorMsg.textContent = "Please enter your name too! 🥺";
+                } else {
+                    errorMsg.textContent = "Hmm, that doesn't look right... try again!";
+                }
+
+                // Shake animation
+                const card = document.querySelector('.login-card');
+                card.classList.add('shake');
+                setTimeout(() => card.classList.remove('shake'), 500);
+            }
+        });
+    </script>
+</body>
+
+</html>

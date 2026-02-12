@@ -1,0 +1,549 @@
+:root {
+    --primary-color: #ff9a9e;
+    --primary-hover: #ff758c;
+    --bg-color: #fff0f5;
+    /* Lavender Blush */
+    --accent-color: #fad0c4;
+    --text-color: #555;
+    --card-bg: #fff;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --font-heading: 'Pacifico', cursive;
+    --font-body: 'Quicksand', sans-serif;
+}
+
+/* Login Page Styles */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%);
+}
+
+.login-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    animation: popIn 0.8s ease-out;
+}
+
+.login-title {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.login-text {
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+.date-input {
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    width: 100%;
+    margin-bottom: 20px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.date-input:focus {
+    border-color: var(--primary-color);
+}
+
+.error-message {
+    color: #ff6b6b;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-5px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+.shake {
+    animation: shake 0.5s;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(rgba(255, 240, 245, 0.85), rgba(255, 240, 245, 0.85)), url('bithday pic 2.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text y="20" font-size="20">💖</text></svg>') 12 12, auto;
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Hero Section */
+.hero {
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+}
+
+.hero-content {
+    z-index: 2;
+    animation: popIn 1s ease-out;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(255, 154, 158, 0.3);
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.btn-primary {
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: 3px solid white;
+    /* Cute border */
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+/* Floating Elements */
+.floating-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.float-item {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.7;
+}
+
+.float-item:nth-child(1) {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+    font-size: 3rem;
+}
+
+.float-item:nth-child(2) {
+    top: 20%;
+    right: 15%;
+    animation-delay: 2s;
+    font-size: 2.5rem;
+}
+
+.float-item:nth-child(3) {
+    bottom: 15%;
+    left: 20%;
+    animation-delay: 4s;
+}
+
+.float-item:nth-child(4) {
+    bottom: 30%;
+    right: 10%;
+    animation-delay: 1s;
+    font-size: 3.5rem;
+}
+
+.float-item:nth-child(5) {
+    top: 50%;
+    left: 50%;
+    animation-delay: 3s;
+    opacity: 0.2;
+    transform: translate(-50%, -50%);
+}
+
+/* Sections */
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    text-align: center;
+    margin: 60px 0 40px;
+}
+
+/* Gallery */
+.gallery-section {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* Flip Card Styles */
+.photo-wrapper {
+    background-color: transparent;
+    width: 250px;
+    height: 320px;
+    /* Fixed height for flip to work well */
+    perspective: 1000px;
+    /* Enable 3D space */
+    transform: rotate(var(--rotation));
+    transition: transform 0.3s, z-index 0.3s;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.photo-wrapper:hover {
+    transform: scale(1.05) rotate(0deg);
+    /* Straighten and zoom on hover */
+    z-index: 10;
+}
+
+.photo-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    box-shadow: var(--shadow);
+    border-radius: 10px;
+}
+
+/* Flip state class */
+.photo-wrapper.flipped .photo-card-inner {
+    transform: rotateY(180deg);
+}
+
+.photo-front,
+.photo-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    background: white;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.photo-front {
+    /* Front styling matches old photo-card */
+    justify-content: flex-start;
+}
+
+.photo-back {
+    background-color: #fff9c4;
+    /* Pale yellow note color */
+    background-image: repeating-linear-gradient(transparent, transparent 19px, #91a7ff 20px);
+    /* Lined paper */
+    transform: rotateY(180deg);
+    justify-content: center;
+    padding: 20px;
+    color: #555;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 200px;
+    background-color: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #bbb;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.caption {
+    font-family: var(--font-heading);
+    color: #666;
+    font-size: 1.2rem;
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-top: auto;
+    font-style: italic;
+}
+
+.handwritten {
+    font-family: 'Reenie Beanie', 'Pacifico', cursive;
+    /* Fallback to Pacifico if Reenie Beanie isn't loaded */
+    font-size: 1.3rem;
+    line-height: 1.6em;
+    /* Align to lines */
+    transform: rotate(-2deg);
+    /* Slightly messy writing */
+}
+
+/* Letter Section */
+.letter-section {
+    padding: 60px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.envelope-container {
+    width: 300px;
+    height: 200px;
+    background-color: var(--primary-color);
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: var(--shadow);
+    transition: transform 0.5s;
+    margin-bottom: 20px;
+}
+
+.envelope-container:hover {
+    transform: translateY(-5px);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #ff8fa3;
+    /* Darker shade */
+    transform-origin: top;
+    transition: transform 0.4s 0.2s, z-index 0.2s;
+    z-index: 3;
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    /* Half of width */
+    border-right: 150px solid transparent;
+    border-bottom: 110px solid #ff758c;
+    /* Slightly different shade */
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border: none;
+    /* Reset for simplified CSS triangles used differently if wanted, but using easier box approach for front/back logic is common. Let's stick to a simpler visual for reliability if pure CSS triangles are tricky. */
+    /* Wait, resetting the above borders. Let's use a simpler visual approach for the "closed" state */
+    background: var(--primary-color);
+    /* Matches container */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stamp {
+    font-size: 3rem;
+    color: white;
+    opacity: 0.8;
+}
+
+/* Open State */
+.envelope-container.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.letter-content {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 20px;
+    height: 180px;
+    /* Nearly full height */
+    transition: transform 0.5s 0.5s;
+    z-index: 1;
+    overflow: hidden;
+    font-size: 0.9rem;
+    text-align: left;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    /* Hidden initially */
+    background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('letter-bg.jpeg');
+    background-size: cover;
+    background-position: center;
+}
+
+.envelope-container.open .letter-content {
+    transform: translateY(-100px);
+    /* Slid up */
+    opacity: 1;
+    height: auto;
+    min-height: 300px;
+    z-index: 5;
+    overflow: visible;
+}
+
+.signature {
+    margin-top: 15px;
+    font-family: var(--font-heading);
+    text-align: right;
+    font-size: 1.2rem;
+}
+
+.instruction {
+    color: #999;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+}
+
+/* Sparkle Trail */
+.sparkle {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffd700"><path d="M12 0L15 9L24 12L15 15L12 24L9 15L0 12L9 9Z"/></svg>');
+    background-size: cover;
+    animation: sparkleFade 0.8s linear forwards;
+    z-index: 9999;
+}
+
+@keyframes sparkleFade {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1) rotate(180deg);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(0.5) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Responsiveness */
+@media (max-width: 600px) {
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .envelope-container.open .letter-content {
+        width: 90vw;
+        left: 50%;
+        transform: translate(-50%, -50px);
+    }
+}
